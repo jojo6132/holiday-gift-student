@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Holiday gift budget calculator</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f6f1e5;
+            color: #103d34;
+            font: 17px/1.55 system-ui
+        }
+
+        main {
+            max-width: 780px;
+            margin: auto;
+            background: white;
+            padding: clamp(16px, 5vw, 56px)
+        }
+
+        h1,
+        h2,
+        a,
+        strong {
+            color: #99273a
+        }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.1;
+            margin: .4em 0
+        }
+
+        h2 {
+            margin: 1.35em 0 .3em;
+            font-size: 23px
+        }
+
+        p {
+            margin: .55em 0
+        }
+
+        li {
+            margin: .45em 0
+        }
+
+        small {
+            font-weight: 700;
+            letter-spacing: 2px
+        }
+
+        pre {
+            background: #103d34;
+            color: white;
+            padding: 20px;
+            white-space: pre-wrap;
+            line-height: 1.45
+        }
+
+        code {
+            font-weight: bold
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 9px;
+            border-bottom: 1px solid #d7c8aa
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        @media print {
+            main {
+                padding: 0
+            }
+
+            body {
+                font-size: 11pt
+            }
+
+            pre,
+            table {
+                break-inside: avoid
+            }
+
+            h2 {
+                break-after: avoid
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <small>JAVASCRIPT 01 &nbsp; / &nbsp; TWO-WEEK PROJECT</small>
+        <h1>Holiday gift budget calculator</h1>
+        <p><strong>Can you afford to buy, wrap and bag every gift on your list?</strong> Build a calculator that asks
+            four questions and gives the shopper a clear answer.</p>
+        <p>Each gift costs at least <strong>20 shekels</strong>. Use 20 as the gift price for this estimate. Every gift
+            needs its own wrapping and one bag. The shopper chooses one wrapping style and one bag style for the whole
+            order.</p>
+        <p>Unzip the folder and open it in VS Code. Edit only <code>gifts.js</code>. Open <code>index.html</code> in a
+            browser and refresh after saving. The starter prints a message in the Console. Your job is to build the
+            calculator.</p>
+        <h2>Week 1 · Ask four questions</h2>
+        <p>Use a separate <code>prompt()</code> for each question, in this order.</p>
+        <ol>
+            <li><strong>How many gifts do you need to buy?</strong> Accept a whole number of 1 or more.</li>
+            <li><strong>How much money do you have in shekels?</strong> Accept a whole number of 0 or more.</li>
+            <li><strong>Choose the wrapping.</strong> Show this entire menu inside the third prompt.</li>
+        </ol>
+        <pre>Which wrapping do you want? Enter 1 or 2.
+1. Snowfall — printed paper, 2 shekels per gift
+2. Golden Star — foil paper with ribbon, 5 shekels per gift</pre>
+        <p><strong>4. Choose the bag.</strong> Show this entire menu inside the fourth prompt.</p>
+        <pre>Which bag do you want? Enter 1 or 2.
+1. Pine — green paper bag, 3 shekels per gift
+2. Velvet — reusable fabric bag, 7 shekels per gift</pre>
+        <p>Use <code>if</code> and <code>else</code> to match each choice to its name and price. The number the shopper
+            types is the option number. For example, entering 2 for wrapping selects Golden Star at 5 shekels per gift.
+        </p>
+        <h2>Three simple checks</h2>
+        <p>Assume the shopper types whole numbers. Convert each answer with <code>Number()</code>. Use only
+            <code>==</code> (equal to), <code>&gt;</code> (greater than) and <code>&lt;</code> (less than) for
+            comparisons.</p>
+        <ul>
+            <li>The number of gifts must be greater than 0.</li>
+            <li>The budget cannot be less than 0. A budget of 0 is allowed.</li>
+            <li>For each menu, check if the answer equals 1, then check if it equals 2. Any other choice is invalid.
+            </li>
+        </ul>
+        <p>If a check fails, show <strong>Invalid input</strong> with <code>alert()</code> and skip the calculation. You
+            do not need to handle Cancel, blank answers, text or decimals.</p>
+        <h2>Week 2 · Calculate two totals</h2>
+        <ol>
+            <li><strong>Minimum cost.</strong> Add the gift price, the cheapest wrapping and the cheapest bag. That’s 20
+                + 2 + 3 = 25 shekels per gift. Multiply by the number of gifts.</li>
+            <li><strong>Selected cost.</strong> Add the gift price, the chosen wrapping price and the chosen bag price.
+                Multiply by the number of gifts.</li>
+        </ol>
+        <p>Store the prices in named variables. Calculate both totals from your variables and the shopper’s answers.</p>
+        <h2>What should the shopper see?</h2>
+        <p>Use one <code>alert()</code> per run. For a valid order, include the two totals and one of these decisions.
+        </p>
+        <table>
+            <tr>
+                <th>Budget</th>
+                <th>What to tell the shopper</th>
+            </tr>
+            <tr>
+                <td>Covers the selected total</td>
+                <td><strong>Yes.</strong> Show how much money will be left. An exact match counts as yes.</td>
+            </tr>
+            <tr>
+                <td>Covers the minimum but falls short of the selected total</td>
+                <td><strong>Yes, with cheaper packaging.</strong> Show how much extra the selected order needs. Suggest
+                    Snowfall and Pine.</td>
+            </tr>
+            <tr>
+                <td>Below the minimum</td>
+                <td><strong>No.</strong> Show how much more money is needed even with the cheapest packaging.</td>
+            </tr>
+        </table>
+        <p>Use <code>console.log()</code> to print a receipt with the quantity, budget, chosen names, individual prices,
+            cost per packaged gift and both order totals.</p>
+        <h2>Worked example</h2>
+        <p>Enter <strong>5, 140, 2, 2</strong> in that order. You want five gifts, have 140 shekels and prefer Golden
+            Star wrapping and Velvet bags.</p>
+        <ul>
+            <li>Minimum cost for five gifts is 5 × (20 + 2 + 3) = 125 shekels.</li>
+            <li>Selected cost for five gifts is 5 × (20 + 5 + 7) = 160 shekels.</li>
+        </ul>
+        <p>The shopper can afford all five gifts if they change the packaging. Here is one way to word the alert.</p>
+        <pre>Yes, with cheaper packaging.
+Selected total: 160 shekels
+Minimum total: 125 shekels
+You need 20 more shekels for your choices.
+Try Snowfall wrapping and Pine bags.</pre>
+        <h2>Test your calculator</h2>
+        <p>Refresh between tests. Keep the quantity at 5 and both choices at 2. Try budgets of 160, 125 and 124. Predict
+            each message before running the code. Then try changing only the bag, entering 3 for wrapping, entering 0
+            gifts and entering a negative budget.</p>
+        <p>At the bottom of <code>gifts.js</code>, add a short comment explaining why the results differ for 125 and
+            124, and describe one new JavaScript tool you used.</p>
+        <h2>Research tools</h2>
+        <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/prompt">prompt()</a> and <a
+                    href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number">Number()</a>
+                · How do you turn an answer into a number?</li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/alert">alert()</a> · How can you
+                combine several values into one message?</li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else">if /
+                    else</a> · How can you check one condition at a time with <code>if</code>, <code>else if</code> and
+                <code>else</code>?</li>
+        </ul>
+        <h2>Submit on both GitHub and Google Classroom</h2>
+        <ol>
+            <li><strong>GitHub</strong> · Commit and push <code>index.html</code> and your finished
+                <code>gifts.js</code> together in the same folder in your own repository. Open the folder on GitHub and
+                check that both files show your latest work. If the repository is private, give your instructor access.
+            </li>
+            <li><strong>Google Classroom</strong> · Attach a ZIP containing those same two files and add a link to your
+                GitHub project folder or repository. Click <strong>Turn in</strong> and check that the assignment shows
+                as turned in.</li>
+        </ol>
+    </main>
+    <script src="gifts.js"></script>
+</body>
+
+</html>
